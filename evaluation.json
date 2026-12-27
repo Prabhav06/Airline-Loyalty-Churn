@@ -1,0 +1,83 @@
+{
+  "train": 9297,
+  "test": 2325,
+  "prevalence": 0.03913978494623656,
+  "forest": {
+    "roc_auc": 0.6760652060562534,
+    "average_precision": 0.11262162696957179,
+    "pr_auc": 0.10812398260908042,
+    "recall": 0.38461538461538464,
+    "f1": 0.21212121212121213,
+    "threshold": 0.47000000000000003,
+    "default_f1": 0.2119205298013245,
+    "default_recall": 0.3516483516483517,
+    "scenarios": [
+      {
+        "contacts": 232,
+        "cost": 5800,
+        "churned_clv": 255922.16000000003,
+        "assumed_recovery": 0,
+        "hypothetical_net": -5800.0
+      },
+      {
+        "contacts": 232,
+        "cost": 5800,
+        "churned_clv": 255922.16000000003,
+        "assumed_recovery": 0.01,
+        "hypothetical_net": -3240.7783999999997
+      },
+      {
+        "contacts": 232,
+        "cost": 5800,
+        "churned_clv": 255922.16000000003,
+        "assumed_recovery": 0.05,
+        "hypothetical_net": 6996.108000000002
+      }
+    ]
+  },
+  "xgboost": {
+    "roc_auc": 0.698190797564119,
+    "average_precision": 0.15080821479566223,
+    "pr_auc": 0.14835611861589082,
+    "recall": 0.42857142857142855,
+    "f1": 0.21138211382113822,
+    "threshold": 0.06999999999999999,
+    "default_f1": 0.0,
+    "default_recall": 0.0,
+    "scenarios": [
+      {
+        "contacts": 232,
+        "cost": 5800,
+        "churned_clv": 246075.59000000003,
+        "assumed_recovery": 0,
+        "hypothetical_net": -5800.0
+      },
+      {
+        "contacts": 232,
+        "cost": 5800,
+        "churned_clv": 246075.59000000003,
+        "assumed_recovery": 0.01,
+        "hypothetical_net": -3339.2441
+      },
+      {
+        "contacts": 232,
+        "cost": 5800,
+        "churned_clv": 246075.59000000003,
+        "assumed_recovery": 0.05,
+        "hypothetical_net": 6503.779500000002
+      }
+    ]
+  },
+  "xgb_mean_absolute_shap_log_odds": {
+    "flights": 0.0552712120115757,
+    "distance": 0.11059848219156265,
+    "pts_acc": 0.0,
+    "pts_red": 0.066961869597435,
+    "active_months": 0.2947321832180023,
+    "pts_redemption_rate": 0.011730611324310303,
+    "avg_flights_per_month": 0.0,
+    "avg_distance_per_flight": 0.09244023263454437,
+    "tenure_years": 0.1924334615468979,
+    "max_month_flights": 0.03334757313132286
+  }
+}
