@@ -9,8 +9,8 @@ import pandas as pd
 import numpy as np
 import plotly.express as px
 import plotly.graph_objects as go
-import os
-import json
+from pathlib import Path
+from artifacts import load_bundle, signature
 
 # ── PAGE CONFIG ───────────────────────────────────────────────────────────────
 st.set_page_config(
@@ -49,22 +49,17 @@ st.markdown("""
 
 # ── LOAD DATA ─────────────────────────────────────────────────────────────────
 
-def load_data():
-    master = pd.read_csv("outputs/master_output.csv", index_col=0)
-    seg_summary = pd.read_csv("outputs/segment_summary.csv", index_col=0)
-    feat_imp = pd.read_csv("outputs/feature_importance.csv", index_col=0)
-    feat_imp.columns = ['importance']
-    return master, seg_summary, feat_imp
-
+load_data = st.cache_data(max_entries=2, show_spinner=False)(load_bundle)
+root = Path(__file__).resolve().parent
 try:
-    master, seg_summary, feat_imp = load_data()
+    master, feat_imp, report = load_data(root, signature(root))
 except FileNotFoundError:
-    st.error("⚠️ Run `python pipeline.py` first to generate model outputs!")
+    st.error("Run python pipeline.py and check evaluation.json before starting the dashboard")
+    st.stop()
+except (OSError, ValueError, TypeError):
+    st.error("Dashboard inputs are incomplete or invalid. Regenerate outputs and refresh.")
     st.stop()
 
-# ── SIDEBAR FILTERS ───────────────────────────────────────────────────────────
-with open("evaluation.json") as file:
-    report = json.load(file)
 st.caption("2018 retrospective evaluation on unseen members. Risk scores are uncalibrated.")
 with st.expander("Model validation and hypothetical retention costs"):
     st.dataframe(pd.DataFrame({m:{k:v for k,v in report[m].items() if k != 'scenarios'}
@@ -343,7 +338,7 @@ with tab3:
     with col_a:
         st.subheader("Segments: CLV vs Flights")
         fig_scatter = px.scatter(
-            filtered.sample(min(3000, len(filtered))),
+            filtered.sample(min(3000, len(filtered)), random_state=42),
             x='flights', y='CLV',
             color='segment_name',
             color_discrete_map=segment_colors,
@@ -477,3 +472,4 @@ with tab4:
 # ── FOOTER ────────────────────────────────────────────────────────────────────
 st.markdown("---")
 st.caption("✈️ Airline Loyalty Intelligence Dashboard | Model: Random Forest | Data: 2017 Flight Activity → 2018 Churn")
+
